@@ -1,0 +1,459 @@
+# ============================================================
+# Script principal – Modeles a TEMPS CONTINU
+# Fichier : run_continu.run
+# Usage : ampl run_continu.run
+# ============================================================
+
+# ============================================================
+#  INSTANCE 1
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 1\n";
+printf "================================================\n";
+
+printf "\n[II.1] Makespan (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_1_makespan.mod; data instances/instance1.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Cmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[deb=%.0fmin,fin=%.0fmin] ", i, s[i], s[i]+p[i];
+  printf "\n"; }
+
+printf "\n[II.2a] Nb operations en retard (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2a_nb_retard.mod; data instances/instance1.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2b] Retard maximal (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2b_retard_max.mod; data instances/instance1.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Tmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2c] Somme des retards (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2c_somme_retard.mod; data instances/instance1.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", somme_retards;
+for {i in I : tard[i] > 0.1} printf "    %s : retard = %.1f min\n", i, tard[i];
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 2
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 2\n";
+printf "================================================\n";
+
+printf "\n[II.1] Makespan (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_1_makespan.mod; data instances/instance2.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Cmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[deb=%.0fmin,fin=%.0fmin] ", i, s[i], s[i]+p[i];
+  printf "\n"; }
+
+printf "\n[II.2a] Nb operations en retard (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2a_nb_retard.mod; data instances/instance2.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2b] Retard maximal (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2b_retard_max.mod; data instances/instance2.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Tmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2c] Somme des retards (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2c_somme_retard.mod; data instances/instance2.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", somme_retards;
+for {i in I : tard[i] > 0.1} printf "    %s : retard = %.1f min\n", i, tard[i];
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 3
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 3\n";
+printf "================================================\n";
+
+printf "\n[II.1] Makespan (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_1_makespan.mod; data instances/instance3.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Cmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[deb=%.0fmin,fin=%.0fmin] ", i, s[i], s[i]+p[i];
+  printf "\n"; }
+
+printf "\n[II.2a] Nb operations en retard (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2a_nb_retard.mod; data instances/instance3.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2b] Retard maximal (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2b_retard_max.mod; data instances/instance3.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Tmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2c] Somme des retards (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2c_somme_retard.mod; data instances/instance3.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", somme_retards;
+for {i in I : tard[i] > 0.1} printf "    %s : retard = %.1f min\n", i, tard[i];
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 4
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 4\n";
+printf "================================================\n";
+
+printf "\n[II.1] Makespan (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_1_makespan.mod; data instances/instance4.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Cmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[deb=%.0fmin,fin=%.0fmin] ", i, s[i], s[i]+p[i];
+  printf "\n"; }
+
+printf "\n[II.2a] Nb operations en retard (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2a_nb_retard.mod; data instances/instance4.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2b] Retard maximal (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2b_retard_max.mod; data instances/instance4.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Tmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2c] Somme des retards (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2c_somme_retard.mod; data instances/instance4.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", somme_retards;
+for {i in I : tard[i] > 0.1} printf "    %s : retard = %.1f min\n", i, tard[i];
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 5
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 5\n";
+printf "================================================\n";
+
+printf "\n[II.1] Makespan (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_1_makespan.mod; data instances/instance5.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Cmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[deb=%.0fmin,fin=%.0fmin] ", i, s[i], s[i]+p[i];
+  printf "\n"; }
+
+printf "\n[II.2a] Nb operations en retard (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2a_nb_retard.mod; data instances/instance5.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2b] Retard maximal (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2b_retard_max.mod; data instances/instance5.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Tmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2c] Somme des retards (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2c_somme_retard.mod; data instances/instance5.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", somme_retards;
+for {i in I : tard[i] > 0.1} printf "    %s : retard = %.1f min\n", i, tard[i];
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 6
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 6\n";
+printf "================================================\n";
+
+printf "\n[II.1] Makespan (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_1_makespan.mod; data instances/instance6.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Cmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[deb=%.0fmin,fin=%.0fmin] ", i, s[i], s[i]+p[i];
+  printf "\n"; }
+
+printf "\n[II.2a] Nb operations en retard (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2a_nb_retard.mod; data instances/instance6.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2b] Retard maximal (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2b_retard_max.mod; data instances/instance6.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Tmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2c] Somme des retards (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2c_somme_retard.mod; data instances/instance6.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", somme_retards;
+for {i in I : tard[i] > 0.1} printf "    %s : retard = %.1f min\n", i, tard[i];
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 7
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 7\n";
+printf "================================================\n";
+
+printf "\n[II.1] Makespan (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_1_makespan.mod; data instances/instance7.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Cmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[deb=%.0fmin,fin=%.0fmin] ", i, s[i], s[i]+p[i];
+  printf "\n"; }
+
+printf "\n[II.2a] Nb operations en retard (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2a_nb_retard.mod; data instances/instance7.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2b] Retard maximal (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2b_retard_max.mod; data instances/instance7.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Tmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2c] Somme des retards (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2c_somme_retard.mod; data instances/instance7.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", somme_retards;
+for {i in I : tard[i] > 0.1} printf "    %s : retard = %.1f min\n", i, tard[i];
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 8
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 8\n";
+printf "================================================\n";
+
+printf "\n[II.1] Makespan (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_1_makespan.mod; data instances/instance8.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Cmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[deb=%.0fmin,fin=%.0fmin] ", i, s[i], s[i]+p[i];
+  printf "\n"; }
+
+printf "\n[II.2a] Nb operations en retard (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2a_nb_retard.mod; data instances/instance8.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2b] Retard maximal (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2b_retard_max.mod; data instances/instance8.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Tmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2c] Somme des retards (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2c_somme_retard.mod; data instances/instance8.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", somme_retards;
+for {i in I : tard[i] > 0.1} printf "    %s : retard = %.1f min\n", i, tard[i];
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 9
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 9\n";
+printf "================================================\n";
+
+printf "\n[II.1] Makespan (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_1_makespan.mod; data instances/instance9.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Cmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[deb=%.0fmin,fin=%.0fmin] ", i, s[i], s[i]+p[i];
+  printf "\n"; }
+
+printf "\n[II.2a] Nb operations en retard (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2a_nb_retard.mod; data instances/instance9.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2b] Retard maximal (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2b_retard_max.mod; data instances/instance9.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Tmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2c] Somme des retards (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2c_somme_retard.mod; data instances/instance9.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", somme_retards;
+for {i in I : tard[i] > 0.1} printf "    %s : retard = %.1f min\n", i, tard[i];
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 10
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 10\n";
+printf "================================================\n";
+
+printf "\n[II.1] Makespan (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_1_makespan.mod; data instances/instance10.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Cmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[deb=%.0fmin,fin=%.0fmin] ", i, s[i], s[i]+p[i];
+  printf "\n"; }
+
+printf "\n[II.2a] Nb operations en retard (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2a_nb_retard.mod; data instances/instance10.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2b] Retard maximal (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2b_retard_max.mod; data instances/instance10.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", Tmax;
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n[II.2c] Somme des retards (continu)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model II_2c_somme_retard.mod; data instances/instance10.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %.1f min\n", somme_retards;
+for {i in I : tard[i] > 0.1} printf "    %s : retard = %.1f min\n", i, tard[i];
+for {j in J} { printf "    %s : ", j;
+  for {i in I : y[i,j] > 0.5} printf "%s[fin=%.0fmin,dl=%gmin] ", i, s[i]+p[i], d[i];
+  printf "\n"; }
+
+printf "\n================================================\n";
+printf "  FIN DES TESTS – MODELES CONTINUS\n";
+printf "================================================\n";

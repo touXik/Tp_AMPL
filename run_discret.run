@@ -1,0 +1,499 @@
+# ============================================================
+# Script principal – Modeles a TEMPS DISCRET
+# Fichier : run_discret.run
+# Usage : ampl run_discret.run
+# ============================================================
+
+# ============================================================
+#  INSTANCE 1
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 1\n";
+printf "================================================\n";
+
+printf "\n[I.1] Makespan (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_1_makespan.mod; data instances/instance1.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", makespan, makespan*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[deb=%gmin,fin=%gmin] ", i, (t-1)*dp, (t+np[i]-1)*dp;
+  printf "\n"; }
+
+printf "\n[I.2a] Nb operations en retard (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2a_nb_retard.mod; data instances/instance1.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2b] Retard maximal (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2b_retard_max.mod; data instances/instance1.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", retard_max, retard_max*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2c] Somme des retards (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2c_somme_retard.mod; data instances/instance1.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", somme_retards, somme_retards*dp;
+for {i in I : tard[i] > 0.01} printf "    %s : retard = %g min\n", i, tard[i]*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 2
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 2\n";
+printf "================================================\n";
+
+printf "\n[I.1] Makespan (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_1_makespan.mod; data instances/instance2.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", makespan, makespan*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[deb=%gmin,fin=%gmin] ", i, (t-1)*dp, (t+np[i]-1)*dp;
+  printf "\n"; }
+
+printf "\n[I.2a] Nb operations en retard (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2a_nb_retard.mod; data instances/instance2.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2b] Retard maximal (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2b_retard_max.mod; data instances/instance2.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", retard_max, retard_max*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2c] Somme des retards (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2c_somme_retard.mod; data instances/instance2.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", somme_retards, somme_retards*dp;
+for {i in I : tard[i] > 0.01} printf "    %s : retard = %g min\n", i, tard[i]*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 3
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 3\n";
+printf "================================================\n";
+
+printf "\n[I.1] Makespan (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_1_makespan.mod; data instances/instance3.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", makespan, makespan*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[deb=%gmin,fin=%gmin] ", i, (t-1)*dp, (t+np[i]-1)*dp;
+  printf "\n"; }
+
+printf "\n[I.2a] Nb operations en retard (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2a_nb_retard.mod; data instances/instance3.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2b] Retard maximal (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2b_retard_max.mod; data instances/instance3.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", retard_max, retard_max*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2c] Somme des retards (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2c_somme_retard.mod; data instances/instance3.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", somme_retards, somme_retards*dp;
+for {i in I : tard[i] > 0.01} printf "    %s : retard = %g min\n", i, tard[i]*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 4
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 4\n";
+printf "================================================\n";
+
+printf "\n[I.1] Makespan (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_1_makespan.mod; data instances/instance4.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", makespan, makespan*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[deb=%gmin,fin=%gmin] ", i, (t-1)*dp, (t+np[i]-1)*dp;
+  printf "\n"; }
+
+printf "\n[I.2a] Nb operations en retard (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2a_nb_retard.mod; data instances/instance4.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2b] Retard maximal (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2b_retard_max.mod; data instances/instance4.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", retard_max, retard_max*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2c] Somme des retards (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2c_somme_retard.mod; data instances/instance4.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", somme_retards, somme_retards*dp;
+for {i in I : tard[i] > 0.01} printf "    %s : retard = %g min\n", i, tard[i]*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 5
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 5\n";
+printf "================================================\n";
+
+printf "\n[I.1] Makespan (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_1_makespan.mod; data instances/instance5.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", makespan, makespan*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[deb=%gmin,fin=%gmin] ", i, (t-1)*dp, (t+np[i]-1)*dp;
+  printf "\n"; }
+
+printf "\n[I.2a] Nb operations en retard (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2a_nb_retard.mod; data instances/instance5.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2b] Retard maximal (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2b_retard_max.mod; data instances/instance5.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", retard_max, retard_max*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2c] Somme des retards (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2c_somme_retard.mod; data instances/instance5.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", somme_retards, somme_retards*dp;
+for {i in I : tard[i] > 0.01} printf "    %s : retard = %g min\n", i, tard[i]*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 6
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 6\n";
+printf "================================================\n";
+
+printf "\n[I.1] Makespan (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_1_makespan.mod; data instances/instance6.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", makespan, makespan*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[deb=%gmin,fin=%gmin] ", i, (t-1)*dp, (t+np[i]-1)*dp;
+  printf "\n"; }
+
+printf "\n[I.2a] Nb operations en retard (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2a_nb_retard.mod; data instances/instance6.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2b] Retard maximal (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2b_retard_max.mod; data instances/instance6.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", retard_max, retard_max*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2c] Somme des retards (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2c_somme_retard.mod; data instances/instance6.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", somme_retards, somme_retards*dp;
+for {i in I : tard[i] > 0.01} printf "    %s : retard = %g min\n", i, tard[i]*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 7
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 7\n";
+printf "================================================\n";
+
+printf "\n[I.1] Makespan (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_1_makespan.mod; data instances/instance7.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", makespan, makespan*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[deb=%gmin,fin=%gmin] ", i, (t-1)*dp, (t+np[i]-1)*dp;
+  printf "\n"; }
+
+printf "\n[I.2a] Nb operations en retard (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2a_nb_retard.mod; data instances/instance7.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2b] Retard maximal (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2b_retard_max.mod; data instances/instance7.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", retard_max, retard_max*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2c] Somme des retards (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2c_somme_retard.mod; data instances/instance7.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", somme_retards, somme_retards*dp;
+for {i in I : tard[i] > 0.01} printf "    %s : retard = %g min\n", i, tard[i]*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 8
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 8\n";
+printf "================================================\n";
+
+printf "\n[I.1] Makespan (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_1_makespan.mod; data instances/instance8.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", makespan, makespan*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[deb=%gmin,fin=%gmin] ", i, (t-1)*dp, (t+np[i]-1)*dp;
+  printf "\n"; }
+
+printf "\n[I.2a] Nb operations en retard (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2a_nb_retard.mod; data instances/instance8.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2b] Retard maximal (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2b_retard_max.mod; data instances/instance8.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", retard_max, retard_max*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2c] Somme des retards (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2c_somme_retard.mod; data instances/instance8.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", somme_retards, somme_retards*dp;
+for {i in I : tard[i] > 0.01} printf "    %s : retard = %g min\n", i, tard[i]*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 9
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 9\n";
+printf "================================================\n";
+
+printf "\n[I.1] Makespan (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_1_makespan.mod; data instances/instance9.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", makespan, makespan*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[deb=%gmin,fin=%gmin] ", i, (t-1)*dp, (t+np[i]-1)*dp;
+  printf "\n"; }
+
+printf "\n[I.2a] Nb operations en retard (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2a_nb_retard.mod; data instances/instance9.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2b] Retard maximal (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2b_retard_max.mod; data instances/instance9.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", retard_max, retard_max*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2c] Somme des retards (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2c_somme_retard.mod; data instances/instance9.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", somme_retards, somme_retards*dp;
+for {i in I : tard[i] > 0.01} printf "    %s : retard = %g min\n", i, tard[i]*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+# ============================================================
+#  INSTANCE 10
+# ============================================================
+printf "\n================================================\n";
+printf "  INSTANCE 10\n";
+printf "================================================\n";
+
+printf "\n[I.1] Makespan (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_1_makespan.mod; data instances/instance10.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", makespan, makespan*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[deb=%gmin,fin=%gmin] ", i, (t-1)*dp, (t+np[i]-1)*dp;
+  printf "\n"; }
+
+printf "\n[I.2a] Nb operations en retard (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2a_nb_retard.mod; data instances/instance10.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g operations en retard\n", nb_retard;
+for {i in I : U[i] > 0.5} printf "  En retard: %s\n", i;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2b] Retard maximal (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2b_retard_max.mod; data instances/instance10.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", retard_max, retard_max*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n[I.2c] Somme des retards (discret)\n";
+reset; option solver highs; option highs_options "time_limit=300 mip_rel_gap=0.01";
+model I_2c_somme_retard.mod; data instances/instance10.dat; solve;
+printf "  Statut  : %s\n", solve_result;
+printf "  Objectif: %g periodes = %g min\n", somme_retards, somme_retards*dp;
+for {i in I : tard[i] > 0.01} printf "    %s : retard = %g min\n", i, tard[i]*dp;
+for {j in J} { printf "    %s : ", j;
+  for {i in I, t in 1..T : t+np[i]-1 <= T and x[i,j,t] > 0.5}
+    printf "%s[fin=%gmin,dl=%gmin] ", i, (t+np[i]-1)*dp, d[i];
+  printf "\n"; }
+
+printf "\n================================================\n";
+printf "  FIN DES TESTS – MODELES DISCRETS\n";
+printf "================================================\n";

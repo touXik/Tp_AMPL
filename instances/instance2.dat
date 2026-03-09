@@ -1,0 +1,55 @@
+data;
+
+set I := op1 op2 op3 op4 op5 op6 op7 op8 op9 op10
+         op11 op12 op13 op14 op15 op16 op17 op18 op19 op20;
+
+set J := b1 b2 b3;
+
+param T := 30;
+param dp := 30;
+
+param p :=
+op1   45
+op2   60
+op3   75
+op4   90
+op5   105
+op6   120
+op7   135
+op8   150
+op9   165
+op10  180
+op11  50
+op12  70
+op13  80
+op14  95
+op15  110
+op16  125
+op17  140
+op18  155
+op19  170
+op20  190
+;
+
+param d :=
+op1   120
+op2   150
+op3   180
+op4   210
+op5   240
+op6   270
+op7   300
+op8   330
+op9   360
+op10  390
+op11  140
+op12  170
+op13  200
+op14  230
+op15  260
+op16  290
+op17  320
+op18  350
+op19  380
+op20  420
+;

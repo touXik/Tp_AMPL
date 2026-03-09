@@ -1,0 +1,133 @@
+data;
+
+set I := op1 op2 op3 op4 op5 op6 op7 op8 op9 op10 op11 op12 op13 op14 op15 op16 op17 op18 op19 op20 op21 op22 op23 op24 op25 op26 op27 op28 op29 op30 op31 op32 op33 op34 op35 op36 op37 op38 op39 op40 op41 op42 op43 op44 op45 op46 op47 op48 op49 op50 op51 op52 op53 op54 op55 op56 op57 op58 op59 op60;
+set J := b1 b2 b3;
+
+param T := 105;
+param dp := 30;
+
+param p :=
+op1 60
+op2 240
+op3 45
+op4 90
+op5 45
+op6 180
+op7 180
+op8 180
+op9 150
+op10 75
+op11 45
+op12 180
+op13 30
+op14 150
+op15 150
+op16 240
+op17 30
+op18 180
+op19 90
+op20 75
+op21 240
+op22 45
+op23 120
+op24 30
+op25 30
+op26 30
+op27 210
+op28 30
+op29 150
+op30 75
+op31 150
+op32 30
+op33 210
+op34 75
+op35 180
+op36 180
+op37 210
+op38 75
+op39 120
+op40 75
+op41 75
+op42 180
+op43 90
+op44 30
+op45 150
+op46 210
+op47 45
+op48 60
+op49 90
+op50 45
+op51 120
+op52 210
+op53 150
+op54 210
+op55 75
+op56 90
+op57 90
+op58 240
+op59 180
+op60 210
+;
+
+param d :=
+op1 140
+op2 345
+op3 79
+op4 181
+op5 106
+op6 261
+op7 263
+op8 295
+op9 202
+op10 151
+op11 145
+op12 299
+op13 146
+op14 227
+op15 191
+op16 326
+op17 144
+op18 275
+op19 133
+op20 125
+op21 336
+op22 125
+op23 197
+op24 122
+op25 63
+op26 120
+op27 245
+op28 99
+op29 270
+op30 183
+op31 255
+op32 134
+op33 290
+op34 187
+op35 231
+op36 231
+op37 304
+op38 134
+op39 151
+op40 130
+op41 174
+op42 280
+op43 149
+op44 111
+op45 245
+op46 284
+op47 148
+op48 135
+op49 178
+op50 109
+op51 234
+op52 310
+op53 257
+op54 240
+op55 154
+op56 185
+op57 136
+op58 336
+op59 281
+op60 266
+;
